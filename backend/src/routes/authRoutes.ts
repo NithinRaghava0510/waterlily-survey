@@ -15,14 +15,15 @@ router.post('/register', async (req, res) => {
     try{
         const hashed = await bcrypt.hash(password, 10);
         const result = db.prepare(
-            'INSERT INTO users (email, password) VALUES (?, ?'
+            'INSERT INTO users (email, password) VALUES (?, ?)'
         ).run(email,hashed)
         const token = generateToken(result.lastInsertRowid as number);
         res.status(201).json({token, email});
     } catch (e: any) {
-        if (e.message?.includes('UNIQUE'))
-            return res.status(409).json({ error: "Email alreaddy registered"});
-        res.status(500).json({error: 'Server error'});
+        console.error('REGISTER ERROR:', e.message, e.stack);
+            if (e.message?.includes('UNIQUE'))
+                return res.status(409).json({ error: 'Email already registered' });
+            res.status(500).json({ error: 'Server error' });
     }
 });
 

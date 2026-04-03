@@ -10,7 +10,7 @@ router.get('/questions', verifyToken, (req, res) =>{
 });
 
 router.post('/responses', verifyToken, (req, res) => {
-    const userId = (req as any).userrId;
+    const userId = (req as any).userId;
     const { responses } = req.body;
     if (!responses || !responses.length)
         return res.status(400).json({error: 'No responses are provided.'});
@@ -19,7 +19,7 @@ router.post('/responses', verifyToken, (req, res) => {
     db.prepare('DELETE FROM responses where user_id = ?').run(userId);
 
     const insert = db.prepare(
-        'INSERT INTO respsonses (user_id, question_id, answer) VALUES (?, ?, ?)' 
+        'INSERT INTO responses (user_id, question_id, answer) VALUES (?, ?, ?)' 
     );
     const insertAll = db.transaction((items: any[]) => {
         for (const r of items) {

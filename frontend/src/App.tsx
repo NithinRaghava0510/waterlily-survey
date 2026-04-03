@@ -2,7 +2,8 @@ import { BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Survey from './pages/Survey';
-// import type { JSX } from 'react';
+import type { JSX } from 'react';
+
 
 
 function PrivateRoute({ children }: { children: JSX.Element}){
